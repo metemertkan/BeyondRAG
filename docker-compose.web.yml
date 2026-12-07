@@ -1,0 +1,16 @@
+# The BeyondRAG fact sheets: every episode's numbers, what it built, lessons learned and limits.
+#   docker compose -f docker-compose.web.yml up -d --build      # http://localhost:8094
+# Its own compose project, and self-contained: it keeps working with the RAG stack (app, Elasticsearch,
+# Postgres, Redis, Grafana) stopped or removed.
+name: beyondrag-web
+services:
+  beyondrag-web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    container_name: beyondrag-web
+    ports:
+      - "${BEYONDRAG_WEB_PORT:-8094}:8094"
+    volumes:
+      - ./README.md:/app/README.md:ro
+    restart: unless-stopped

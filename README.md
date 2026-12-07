@@ -41,6 +41,16 @@ LLM features use Gemini when `GOOGLE_API_KEY` is set, and local Ollama otherwise
 
 ---
 
+## The fact sheets
+
+A small site with one page per episode: the key numbers, what it builds, what was measured, the lessons learned and the limits, with the full write-up below each. It reads only this README and `web/`, so it runs without the RAG stack.
+
+```bash
+docker compose -f docker-compose.web.yml up -d --build    # http://localhost:8094
+```
+
+---
+
 ## Episode 1 — Access Management & Cross-Language Retrieval
 
 Two production challenges break naive RAG pipelines as soon as a knowledge base is shared across a company:
